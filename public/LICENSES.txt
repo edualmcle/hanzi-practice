@@ -1,0 +1,50 @@
+LICENCE NOTICES FOR HANZI PRACTICE
+==================================
+
+1. APP CODE: MIT License, see the end of this file.
+
+2. STROKE DATA (data/starter.json, data/more/*.json, app icon)
+   Source: Make Me a Hanzi (https://github.com/skishore/makemeahanzi), by way of
+   hanzi-writer-data 2.0.1 (https://github.com/chanind/hanzi-writer-data),
+   derived from the fonts AR PL KaitiM GB and AR PL UKai.
+   Copyright (C) 1999 Arphic Technology Co., Ltd.
+   Licensed under the Arphic Public License; the full text is in data/ARPHICPL.TXT.
+   Modified December 2026: the character files were combined into larger JSON
+   files, spaces were removed from the outlines, and one character was placed
+   on a background to make the icon. The shapes are unchanged. These files may be
+   copied and modified under the same Arphic Public License.
+
+3. WORD LISTS (data/hsk.json, data/lookup.json)
+   Source: Complete HSK Vocabulary
+   (https://github.com/drkameleon/complete-hsk-vocabulary), MIT License:
+   Copyright (c) 2026 Yanis Zafiropulos. The MIT terms are at the end of this file.
+
+   Definitions and pinyin come from CC-CEDICT (https://cc-cedict.org), published
+   by MDBG, under Creative Commons Attribution-ShareAlike 4.0 International
+   (https://creativecommons.org/licenses/by-sa/4.0/).
+   Modified December 2026: shortened, and corrected by hand for common words.
+   These two files are therefore also available under CC BY-SA 4.0.
+
+------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 edualmcle
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
