@@ -11,7 +11,13 @@ function voice(script: Script): SpeechSynthesisVoice | undefined {
 }
 
 export const canSpeak = (script: Script) => !!voice(script);
-export const onVoices = (f: () => void) => synth?.addEventListener?.('voiceschanged', f);
+/** Safari loads its voices late and does not always announce them, so also look again shortly after. */
+export function whenVoicesLoad(f: () => void): void {
+  if (!synth) return;
+  synth.getVoices();
+  synth.addEventListener?.('voiceschanged', f, { once: true });
+  for (const ms of [400, 1500, 4000]) setTimeout(f, ms);
+}
 
 export function speak(text: string, script: Script): void {
   const v = voice(script);

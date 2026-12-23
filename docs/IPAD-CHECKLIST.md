@@ -1,6 +1,6 @@
 # iPad checklist
 
-The app was tested in a desktop browser at iPad size with simulated Pencil and touch events, including offline use. It has **not** been tested on a real iPad, in Safari, or with a real Apple Pencil. These checks take about ten minutes.
+The app was tested at iPad size on a Mac with simulated Pencil and touch events: fully in a Chromium browser, including offline use, and for one writing exercise in WebKit, the engine behind Safari. It has **not** been tested on a real iPad or with a real Apple Pencil, and offline use has not been tested in Safari. These checks take about ten minutes.
 
 ## Writing
 

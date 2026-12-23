@@ -4,7 +4,7 @@ import { resample } from '../checker/geometry';
 import type { Hint, HintKind } from '../checker/types';
 import { char, hanOf, lookalikes, type CharData, type Word } from '../data';
 import { suggest, type Attempt } from '../session';
-import { canSpeak, speak } from '../speech';
+import { canSpeak, speak, whenVoicesLoad } from '../speech';
 import { newCard, RATINGS, today, wait, type Rating } from '../srs';
 import { otherForm, rate, record, state, supportFor, written, type Support } from '../store';
 import { button, h, show } from './dom';
@@ -35,7 +35,7 @@ export function practice(words: Word[], exit: () => void, scheduled = true): voi
   const levels = h('div', { class: 'choice levels', role: 'group', 'aria-label': 'Support' });
   const count = h('span', { class: 'count' });
 
-  let item: Item;
+  let item!: Item;
   let slots: Slot[] = [];
   let cur = 0;
   let hintStep = 0;
@@ -94,17 +94,22 @@ export function practice(words: Word[], exit: () => void, scheduled = true): voi
 
   function drawPrompt() {
     const [, , pinyin, meaning] = item.word;
-    const s = state.settings.script;
     prompt.replaceChildren(h('div', { class: 'grow' },
       h('div', { class: 'pinyin', lang: 'zh-Latn' }, pinyin),
       h('div', { class: 'meaning' }, meaning || 'No meaning saved for this word')));
-    if (canSpeak(s)) prompt.append(button('Listen', () => speak(written(item.word), s), 'quiet small'));
+    drawListen();
     levels.replaceChildren(...SUPPORT.map(([v, label]) => button(label, () => {
       if (mode !== 'write' || v === item.support) return;
       item.support = v;
       item.intro = false;
       open();
     }, 'seg', { 'aria-pressed': String(v === item.support) })));
+  }
+
+  function drawListen() {
+    const s = state.settings.script;
+    if (!item || prompt.querySelector('.listen') || !canSpeak(s)) return;
+    prompt.append(button('Listen', () => speak(written(item.word), s), 'quiet small listen'));
   }
 
   function drawStrip() {
@@ -319,4 +324,5 @@ export function practice(words: Word[], exit: () => void, scheduled = true): voi
     h('div', { class: 'side' }, prompt, strip, levels, panel),
     h('div', { class: 'stage' }, pad.el, tools)));
   start();
+  whenVoicesLoad(drawListen);
 }

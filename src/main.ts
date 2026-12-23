@@ -1,6 +1,6 @@
 import './style.css';
 import { loadCore } from './data';
-import { onVoices } from './speech';
+import { whenVoicesLoad } from './speech';
 import { loadState } from './store';
 import { button, h, show } from './ui/dom';
 import { home, offerUpdate } from './ui/home';
@@ -25,7 +25,7 @@ async function boot() {
   // Ask the browser not to clear her progress when space runs low.
   void navigator.storage?.persist?.();
 }
-onVoices(() => {});
+whenVoicesLoad(() => {});
 void boot();
 
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
